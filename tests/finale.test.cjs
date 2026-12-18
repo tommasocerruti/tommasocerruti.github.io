@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
 const { readFile } = require('node:fs/promises');
 const { resolve, extname } = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 let server, browser, origin;
@@ -205,6 +206,36 @@ async function capsize(page) {
   await page.locator('.finale-boat-link').click();
   await page.locator('.gravity-scene').waitFor();
 }
+
+test('opening index.html directly follows the talk link without a referrerless embed', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  await page.route(/^https:\/\/www\.youtube(-nocookie)?\.com\//, route => route.fulfill({ body: '' }));
+  await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
+  await page.locator('.talk-preview').click();
+  assert.equal(page.url(), 'https://www.youtube.com/watch?v=UaQyA0Q2SzA');
+  await page.close();
+});
+
+test('the talk loads on demand with a referrer and capsizing removes the player', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ body: '' }));
+  await page.goto(origin);
+  const preview = page.locator('.talk-preview');
+  const player = page.locator('.talk-video');
+  assert.equal(await player.count(), 0);
+  await preview.focus();
+  const before = await preview.boundingBox();
+  const embed = page.waitForRequest('https://www.youtube-nocookie.com/embed/**');
+  await preview.press('Enter');
+  const request = await embed;
+  assert.equal(request.url(), 'https://www.youtube-nocookie.com/embed/UaQyA0Q2SzA?autoplay=1');
+  assert.equal(request.headers().referer, origin + '/');
+  assert.deepEqual(await player.boundingBox(), before);
+  await page.locator('.finale-boat-link').click();
+  await page.locator('.gravity-scene').waitFor();
+  assert.equal(await player.count(), 0);
+  await page.close();
+});
 
 // Removing the physics update or the artwork capture must stop this passing.
 test('capsizing turns the real text and illustration into moving debris', async () => {

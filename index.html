@@ -6,7 +6,7 @@
     <title>Tommaso Cerruti</title>
     <meta
       name="description"
-      content="Tommaso Cerruti is an MSc student at ETH Zurich researching AI agent safety, alignment, and evaluation."
+      content="Tommaso Cerruti is an MSc student at ETH Zurich researching the safety and evaluation of long-horizon AI agents."
     />
     <link
       rel="icon"
@@ -15,9 +15,9 @@
       href="logos/favicon.png?v=20260725"
     />
     <link rel="preconnect" href="https://thinkingmachines.ai" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261022-capsize-v2" />
+    <link rel="stylesheet" href="styles.css?v=20261218-talk" />
     <script src="finale.js?v=20261022-capsize" defer></script>
-    <script src="gravity.js?v=20261022-capsize-v2" defer></script>
+    <script src="gravity.js?v=20261218-talk" defer></script>
   </head>
   <body>
     <main>
@@ -52,93 +52,9 @@
 
         <article class="bio-copy" aria-label="Biography">
           <p class="lede">
-            I’m an MSc student in Computer Science at ETH Zurich, majoring in AI/ML. My work
-            focuses primarily on the safety, alignment, and evaluation of AI agents. I love
-            building systems, measuring how they behave, and improving their capabilities and
-            efficiency.
+            I’m an MSc student in Computer Science at ETH Zurich, majoring in AI/ML.
+            My research focuses on the safety and evaluation of long-horizon AI agents.
           </p>
-
-          <section class="compact-section research-section" aria-labelledby="focus-heading">
-            <h2 id="focus-heading">Research interests</h2>
-            <ul class="focus-list">
-              <li>
-                <button
-                  class="interest-toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="robust-evaluation-details"
-                >
-                  <span class="interest-arrow" aria-hidden="true"></span>
-                  <span
-                    ><strong>Robust evaluation:</strong> reliably measuring model capabilities
-                    under varying conditions.</span
-                  >
-                </button>
-                <div
-                  class="interest-subtopics"
-                  id="robust-evaluation-details"
-                  aria-hidden="true"
-                >
-                  <div>
-                    <em
-                      >Generalization to unfamiliar tasks, inference budgets, agent
-                      scaffolds, ...</em
-                    >
-                  </div>
-                </div>
-              </li>
-              <li>
-                <button
-                  class="interest-toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="agent-security-details"
-                >
-                  <span class="interest-arrow" aria-hidden="true"></span>
-                  <span
-                    ><strong>Agent security:</strong> securing persistent tool-using
-                    agents.</span
-                  >
-                </button>
-                <div
-                  class="interest-subtopics"
-                  id="agent-security-details"
-                  aria-hidden="true"
-                >
-                  <div>
-                    <em
-                      >Harness and memory failures, multi-agent interactions, ...</em
-                    >
-                  </div>
-                </div>
-              </li>
-              <li>
-                <button
-                  class="interest-toggle"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="neural-computation-details"
-                >
-                  <span class="interest-arrow" aria-hidden="true"></span>
-                  <span
-                    ><strong>Neural computation:</strong> understanding and designing
-                    computation for intelligence.</span
-                  >
-                </button>
-                <div
-                  class="interest-subtopics"
-                  id="neural-computation-details"
-                  aria-hidden="true"
-                >
-                  <div>
-                    <em
-                      >Efficient sequence models, programmatic mechanisms, ...</em
-                    >
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </section>
 
           <section class="compact-section" aria-labelledby="background-heading">
             <h2 id="background-heading">Background</h2>
@@ -205,7 +121,7 @@
                     href="https://www.youtube.com/watch?v=UaQyA0Q2SzA"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Watch the talk</a
+                    >Watch on YouTube</a
                   >
                 </p>
               </li>
@@ -427,11 +343,43 @@
             </div>
           </section>
 
+          <section class="compact-section" aria-labelledby="talk-heading">
+            <h2 id="talk-heading">Can AI agents give themselves permission?</h2>
+            <a
+              class="talk-preview"
+              href="https://www.youtube.com/watch?v=UaQyA0Q2SzA"
+              aria-label="Play my talk at Verify-Agents, NeurIPS 2026"
+            >
+              <img
+                src="https://i.ytimg.com/vi/UaQyA0Q2SzA/maxresdefault.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                <circle cx="28" cy="28" r="27" fill="currentColor" />
+                <path d="M22 17v22l17-11z" fill="white" />
+              </svg>
+            </a>
+            <template id="talk-player">
+              <iframe
+                class="talk-video"
+                src="https://www.youtube-nocookie.com/embed/UaQyA0Q2SzA?autoplay=1"
+                title="Can AI Agents Give Themselves Permission? – Verify-Agents, NeurIPS 2026"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </template>
+          </section>
+
           <section class="compact-section" aria-labelledby="outside-heading">
             <h2 id="outside-heading">Outside research</h2>
             <p>
-              I enjoy rowing, martial arts, weight training, hiking, travelling, and trying
-              new foods (though nothing beats carbonara with Coca-Cola).
+              I love sidequesting. If you’ve got a random adventure in mind and I might
+              learn something along the way, I’m in. I love the rush of rowing, surfing,
+              and Muay Thai, and I’m always down for a hike, whatever the season.
+              Half the fun of travelling is trying new foods (though nothing beats
+              carbonara with Coca-Cola).
             </p>
           </section>
         </article>
@@ -4605,16 +4553,15 @@
         });
       });
 
-      document.querySelectorAll(".interest-toggle").forEach((toggle) => {
-        toggle.addEventListener("click", () => {
-          const subtopics = document.getElementById(toggle.getAttribute("aria-controls"));
-          if (!subtopics) return;
-
-          const isOpen = toggle.getAttribute("aria-expanded") === "true";
-          toggle.setAttribute("aria-expanded", String(!isOpen));
-          subtopics.setAttribute("aria-hidden", String(isOpen));
-          subtopics.classList.toggle("is-open", !isOpen);
-        });
+      const preview = document.querySelector(".talk-preview");
+      preview.addEventListener("click", (event) => {
+        // Local files can't send the HTTP referrer YouTube requires for embeds.
+        if (location.protocol === "file:") return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const player = document.getElementById("talk-player").content.querySelector("iframe");
+        preview.replaceWith(player);
+        player.focus();
       });
 
       document.querySelectorAll(".news-scroll").forEach((scrollRegion) => {

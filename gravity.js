@@ -32,7 +32,7 @@
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
-      if (!node.textContent.trim() || parent.closest('svg, script, dialog, .interest-subtopics:not(.is-open)')) continue;
+      if (!node.textContent.trim() || parent.closest('svg, script, dialog')) continue;
       if (!styles.has(parent)) styles.set(parent, getComputedStyle(parent));
       const style = styles.get(parent);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
@@ -340,6 +340,8 @@
     document.body.classList.add('has-capsized');
     document.documentElement.classList.add('has-capsized');
     document.querySelector('main').inert = true;
+    // Stop the talk when the player disappears with the rest of the page.
+    document.querySelector('.talk-video')?.remove();
     scene.focus({ preventScroll: true });
     resize();
     wake();

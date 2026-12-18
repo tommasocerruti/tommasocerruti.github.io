@@ -131,6 +131,7 @@ button {
 
 .lede {
   margin: 0 0 1.65rem;
+  text-wrap: pretty;
 }
 
 .compact-section {
@@ -139,6 +140,7 @@ button {
 
 .compact-section h2 {
   margin: 0 0 0.45rem;
+  text-wrap: balance;
   color: inherit;
   font-family: inherit;
   font-size: inherit;
@@ -149,73 +151,6 @@ button {
 
 .compact-section > p {
   margin: 0;
-}
-
-.research-section {
-  margin-bottom: 1.55rem;
-}
-
-.focus-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.focus-list li {
-  margin: 0 0 0.42rem;
-}
-
-.interest-toggle {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  align-items: start;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.interest-arrow {
-  display: block;
-  width: 0.42rem;
-  height: 0.42rem;
-  margin: 0.48em 0 0 0.08rem;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-  transform-origin: center;
-  transition: transform 240ms ease;
-}
-
-.interest-toggle[aria-expanded="true"] .interest-arrow {
-  transform: rotate(135deg);
-}
-
-.interest-subtopics {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-left: 1rem;
-  opacity: 0;
-  transition: grid-template-rows 280ms ease, opacity 220ms ease;
-}
-
-.interest-subtopics > div {
-  overflow: hidden;
-}
-
-.interest-subtopics.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.interest-subtopics em {
-  display: block;
-  padding-top: 0.2rem;
 }
 
 .news-heading-row {
@@ -299,6 +234,32 @@ button {
 
 .news-list p {
   margin: 0;
+}
+
+.talk-preview img,
+.talk-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.talk-preview {
+  position: relative;
+  display: block;
+  color: rgb(0 0 0 / 78%);
+  background: #f2f2f2;
+}
+
+.talk-preview svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.talk-preview:hover,
+.talk-preview:focus-visible {
+  color: black;
 }
 
 .page-footer {
@@ -759,8 +720,6 @@ body.has-capsized {
     transition: none;
   }
 
-  .interest-arrow,
-  .interest-subtopics,
   .news-scroll::after {
     transition: none;
   }
